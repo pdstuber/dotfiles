@@ -22,7 +22,7 @@
   "ui_font_size": 16,
   "vim_mode": true,
   "vim": {
-    "use_system_clipboard": "never"
+    "use_system_clipboard": "always"
   },
   "buffer_font_family": "MonoLisa",
   "buffer_font_size": 14,
@@ -30,6 +30,8 @@
     "dlig": true
   },
   "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 5,
+  "use_smartcase_search": true,
   "auto_install_extensions": {
     "catppuccin": true,
     "catppuccin-icons": true,

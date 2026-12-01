@@ -10,5 +10,11 @@
     "bindings": {
       "alt-tab": "projects::OpenRecent"
     }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "p": ["vim::Paste", { "preserve_clipboard": true }]
+    }
   }
 ]
