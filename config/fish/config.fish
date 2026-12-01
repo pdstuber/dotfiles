@@ -10,6 +10,7 @@ set -gx EDITOR "$VISUAL"
 set -x LANG en_US.UTF-8
 
 alias vim nvim
+alias nvl "NVIM_APPNAME=nvim-learn nvim"
 
 type -q fzf_configure_bindings; and fzf_configure_bindings --directory=\ct
 
