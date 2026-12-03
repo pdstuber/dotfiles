@@ -14,23 +14,19 @@ vim.o.signcolumn = 'yes'
 vim.o.completeopt = 'menuone,noselect,popup'
 
 vim.pack.add({
-  'https://github.com/miikanissi/modus-themes.nvim',
+  'https://github.com/projekt0n/github-nvim-theme',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/neovim/nvim-lspconfig',
 })
 
--- Follows 'background', which Neovim reads from the terminal, so it tracks kitty's light/dark switch.
-require('modus-themes').setup({
-  variants = { modus_operandi = 'tinted', modus_vivendi = 'tinted' },
-  -- Everforest's cream instead of pure white: less glare at night.
-  on_colors = function(c)
-    if vim.o.background == 'dark' then
-      c.fg_main = '#d3c6aa'
-      c.fg_sidebar = c.fg_main
-    end
-  end,
-})
-vim.cmd.colorscheme('modus')
+-- Same off-white as kitty's light theme: less glare than pure white.
+require('github-theme').setup({ palettes = { github_light = { bg1 = '#f6f8fa' } } })
+-- Neovim reads 'background' from the terminal, so this tracks kitty's light/dark switch.
+local function apply_theme()
+  vim.cmd.colorscheme(vim.o.background == 'dark' and 'github_dark_dimmed' or 'github_light')
+end
+apply_theme()
+vim.api.nvim_create_autocmd('OptionSet', { pattern = 'background', callback = apply_theme })
 -- shortcut: re-asks kitty for its background only on focus; an nvim focused at the macOS switch flips on the next focus.
 vim.api.nvim_create_autocmd('FocusGained', {
   callback = function() vim.api.nvim_ui_send('\027]11;?\007') end,
