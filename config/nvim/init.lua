@@ -37,10 +37,6 @@ vim.api.nvim_create_autocmd('FocusGained', {
   callback = function() vim.api.nvim_ui_send('\027]11;?\007') end,
 })
 
-if vim.g.neovide then
-  vim.o.guifont = 'MonoLisa,Symbols Nerd Font Mono:h14'
-end
-
 require('nvim-tree').setup()
 vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<cr>')
 
