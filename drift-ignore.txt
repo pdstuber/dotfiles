@@ -22,3 +22,5 @@
 .config/wargrid
 .config/configstore
 .config/omniwm/shell
+.config/kitty/resize-window.json*
+.config/oryx
