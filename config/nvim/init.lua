@@ -13,10 +13,15 @@ vim.o.undofile = true
 vim.o.signcolumn = 'yes'
 vim.o.completeopt = 'menuone,noselect,popup'
 
+-- nvim-tree replaces netrw; both would fight over opening folders.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 vim.pack.add({
   'https://github.com/projekt0n/github-nvim-theme',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/nvim-tree/nvim-tree.lua',
 })
 
 -- Same off-white as kitty's light theme: less glare than pure white.
@@ -33,8 +38,11 @@ vim.api.nvim_create_autocmd('FocusGained', {
 })
 
 if vim.g.neovide then
-  vim.o.guifont = 'MonoLisa:h14'
+  vim.o.guifont = 'MonoLisa,Symbols Nerd Font Mono:h14'
 end
+
+require('nvim-tree').setup()
+vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<cr>')
 
 vim.keymap.set('n', '<leader>f', '<cmd>FzfLua files<cr>')
 vim.keymap.set('n', '<leader>/', '<cmd>FzfLua live_grep<cr>')
