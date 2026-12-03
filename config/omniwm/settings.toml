@@ -1,7 +1,7 @@
 schemaVersion = 5
 
 [appearance]
-mode = "dark"
+mode = "automatic"
 tabRailAppIcons = false
 
 [borders]
@@ -57,7 +57,7 @@ defaultLayoutType = "niri"
 hotkeysEnabled = true
 hyperKeyModifiers = "Control+Option+Shift+Command"
 ipcEnabled = false
-preventSleepEnabled = false
+preventSleepEnabled = true
 systemHyperTrigger = "None"
 updateChecksEnabled = true
 workspaceAutoBackAndForth = false
@@ -102,9 +102,9 @@ enabled = false
 appFolders = []
 cliFolders = []
 entries = []
-shell = "system"
+shell = "fish"
 shellExecutable = ""
-terminal = "terminal"
+terminal = "kitty"
 
 [mouseWarp]
 constrainToArrangement = false
@@ -1180,7 +1180,7 @@ binding = "Unassigned"
 id = "toggleHiddenBarPanel"
 
 [[hotkeys]]
-binding = "Option+Grave"
+binding = "Option+Right Bracket"
 id = "toggleQuakeTerminal"
 
 [[hotkeys]]
