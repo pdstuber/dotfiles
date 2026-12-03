@@ -21,3 +21,4 @@
 .config/wowup
 .config/wargrid
 .config/configstore
+.config/omniwm/shell

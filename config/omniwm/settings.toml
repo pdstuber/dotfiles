@@ -1,0 +1,75 @@
+# Minimal OmniWM configuration — stable TOML builds.
+# Default keyboard shortcuts are intentionally retained.
+
+[general]
+defaultLayoutType = "niri"
+animationsEnabled = true
+
+[gaps]
+size = 8.0
+
+[niri]
+defaultContainerPrimarySpan = 0.5
+containerPrimarySpanPresets = [0.333333, 0.5, 0.666667]
+infiniteLoop = false
+
+[borders]
+enabled = true
+width = 2.0
+
+[workspaceBar]
+enabled = true
+showLabels = true
+hideEmptyWorkspaces = false
+
+[quakeTerminal]
+enabled = false
+
+[clipboard]
+historyEnabled = false
+
+[[workspaces]]
+id = "C8C93C11-6394-4DD2-970E-AFE6260A3ED1"
+name = "1"
+displayName = "Dev"
+layoutType = "niri"
+[workspaces.monitorAssignment]
+type = "main"
+
+[[workspaces]]
+id = "C8C93C11-6394-4DD2-970E-AFE6260A3ED2"
+name = "2"
+displayName = "Comms"
+layoutType = "niri"
+[workspaces.monitorAssignment]
+type = "main"
+
+# Kitty
+[[appRules]]
+id = "2522A07D-CAB8-558E-99CD-F707F3B9B6C3"
+bundleId = "net.kovidgoyal.kitty"
+assignToWorkspace = "1"
+
+# Zed
+[[appRules]]
+id = "A3C68E0B-8F68-58C9-9F3D-0FF8F3AF4C0C"
+bundleId = "dev.zed.Zed"
+assignToWorkspace = "1"
+
+# Firefox
+[[appRules]]
+id = "19DC87A5-4377-5A60-96B9-B02F6ACC60CD"
+bundleId = "org.mozilla.firefox"
+assignToWorkspace = "1"
+
+# Teams
+[[appRules]]
+id = "0E3139E4-8D19-5FDC-A00F-2CA9D8AB864A"
+bundleId = "com.microsoft.teams2"
+assignToWorkspace = "2"
+
+# Outlook (optional)
+[[appRules]]
+id = "6E5244CC-F260-519E-B8E9-A6A6916DB270"
+bundleId = "com.microsoft.Outlook"
+assignToWorkspace = "2"

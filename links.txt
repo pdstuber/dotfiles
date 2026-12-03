@@ -26,3 +26,4 @@ config/vscode/keybindings.json -> ~/Library/Application Support/Code/User/keybin
 dotfiles.bash -> ~/.local/bin/dotfiles
 config/git/config -> ~/.gitconfig
 config/git/ignore -> ~/.config/git/ignore
+config/omniwm/settings.toml -> ~/.config/omniwm/settings.toml
