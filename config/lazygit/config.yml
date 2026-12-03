@@ -1,0 +1,5 @@
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never --line-numbers
+gui:
+  nerdFontsVersion: "3"
