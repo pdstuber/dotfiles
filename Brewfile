@@ -9,6 +9,7 @@ cask "ghostty"
 cask "godot"
 cask "kitty"
 cask "kotlin-lsp"
+cask "neovide-app"
 cask "stats"
 cask "zed"
 

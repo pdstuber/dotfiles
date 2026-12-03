@@ -32,6 +32,10 @@ vim.api.nvim_create_autocmd('FocusGained', {
   callback = function() vim.api.nvim_ui_send('\027]11;?\007') end,
 })
 
+if vim.g.neovide then
+  vim.o.guifont = 'MonoLisa:h14'
+end
+
 vim.keymap.set('n', '<leader>f', '<cmd>FzfLua files<cr>')
 vim.keymap.set('n', '<leader>/', '<cmd>FzfLua live_grep<cr>')
 vim.keymap.set('n', '<leader>b', '<cmd>FzfLua buffers<cr>')
