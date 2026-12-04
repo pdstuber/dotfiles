@@ -28,3 +28,4 @@ config/git/config -> ~/.gitconfig
 config/git/ignore -> ~/.config/git/ignore
 config/lazygit/config.yml -> ~/Library/Application Support/lazygit/config.yml
 config/omniwm/settings.toml -> ~/.config/omniwm/settings.toml
+config/omniwm/settings.luau -> ~/.config/omniwm/settings.luau
