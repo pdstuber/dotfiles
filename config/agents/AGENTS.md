@@ -73,7 +73,7 @@ I want pushback, not validation. Treat my ideas as proposals to test.
 
 - **Shortest loop first.** Put the smallest working version in front of me before measuring or polishing it.
   Measure what I saw, not what is easy to measure.
-- **Decide details yourself and report them.** Ask me for taste, scope and approvals; list the rest as
+- **Decide details yourself and report them.** Ask me only what Autonomy below lists; list the rest as
   "Decided for you", reversible on my word.
 - **Skills:** systematic-debugging for a bug, test-driven-development for logic. Brainstorming and
   writing-plans only for work larger than a day or when I ask; otherwise a one-page note. A tool or
@@ -105,12 +105,25 @@ I want pushback, not validation. Treat my ideas as proposals to test.
 - The failing test is the spec. Prove a regression guard by reverting the fix and watching it go red.
 - Subagents never commit or push, and never run `git lfs install`.
 
+## Autonomy
+
+Hard limits live outside the agent (GitHub rulesets and environments, secret push protection, the agent's
+own permission mode), so routine work needs no question.
+
+- **Routine engineering is yours; report it, never ask first:** branches, commits, worktrees, rebases,
+  force-with-lease on non-default branches, merges and pushes to `main` once the task's own gate passes,
+  tags, cleaning up branches, tests, builds, test deploys, refactors in scope, fixing your own mistakes.
+- **Starting a task authorizes its mechanics.** "Harden and merge P32" covers rebase, push, merge, tag and cleanup.
+- **Ask me only for:** taste and player experience, play results, scope, architecture with long consequences,
+  trade-offs without a clear winner, money beyond known credits, credentials or private data, changes to
+  these limits, and destroying work that exists nowhere else (tag it `archive/<branch>` instead).
+- **Never ask twice for one decision**, and never ask about what a hard limit already catches. Good
+  question: "responsive units or cohesive formations with a small command delay?" Bad: "may I delete the
+  merged P32 branch?"
+- **Never** delete `main` or rewrite its published history.
+
 ## Git Workflow
 
-- **Never push without explicit approval.** Commit, show the summary, then wait.
-- **"Not yet push"** holds only the `main` push; approved branch pushes and test deploys stay.
-- **Force-push, `reset --hard`, history rewrites, creating/deleting remote refs:** separate confirmation
-  naming the exact command, even in autopilot or auto mode. Never chain them with `&&`.
 - **Commit message newlines:** separate `-m` arguments or `$'...'`; never literal `\n`.
 - **PR descriptions: short, like a colleague wrote it.** Template: problem, fix, trade-offs, how to test,
   reproduced or not. No investigation story. "Clearer" means shorter.
