@@ -121,6 +121,9 @@ own permission mode), so routine work needs no question.
   question: "responsive units or cohesive formations with a small command delay?" Bad: "may I delete the
   merged P32 branch?"
 - **Never** delete `main` or rewrite its published history.
+- **No permanent rule for an isolated mistake** (in instructions, settings, hooks or memory notes). Before
+  adding one, establish that the problem recurs, that the rule hits its root cause, and whether technical
+  enforcement would work better. Prefer deleting an obsolete rule over adding an exception to it.
 
 ## Git Workflow
 
