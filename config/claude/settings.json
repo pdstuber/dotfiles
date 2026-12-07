@@ -8,18 +8,23 @@
     "pr": "",
     "sessionUrl": false
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [{ "type": "command", "command": "sh \"$HOME/dotfiles/config/claude/hooks/push-guard.sh\"" }]
-      }
-    ]
-  },
   "model": "opus",
   "skillOverrides": {
     "grill-me": "off",
     "find-skills": "user-invocable-only"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/dotfiles/config/claude/hooks/push-guard.sh\""
+          }
+        ]
+      }
+    ]
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
@@ -55,7 +60,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
     },
     "claude-fable-5-2": {
       "effortLevel": "high"

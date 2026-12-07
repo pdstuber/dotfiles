@@ -85,7 +85,7 @@ I want pushback, not validation. Treat my ideas as proposals to test.
 - **Reproduce before fixing.** Can't? Say "not reproduced" in status, PR and ticket. Before investing in a
   hypothesis, name the check that would kill it and run that first: minutes, and existing data before any
   new run.
-- **One deliverable per session.** On a deliverable change, an overnight gap or the second compaction:
+- **Handoffs.** On an overnight gap or the second compaction:
   write a handoff file (goal, state, absolute paths, next step) and suggest a fresh session.
 - **Read and search narrowly.** `grep -n` a heading, then read that range; never dump a file. Always pass
   a path or glob (`rg` with no path hangs on stdin; pass `.`). `rg`, `rg --files`, `git ls-files`; never

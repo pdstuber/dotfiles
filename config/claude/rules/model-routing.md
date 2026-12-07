@@ -15,4 +15,4 @@ Pin `model` and `effort` on every subagent and workflow stage. Explicit asks and
 Fable outside the table only when the owner asks; on a Fable main session keep decisions there and hand building and
 fact-finding to Sonnet or Opus agents.
 
-Only when the owner asks: a second reviewer, an independent-family reviewer (recipes in the Wargrid memories `second-family-reviewers`, `codex-worker`), ultracode.
+Only when the owner asks: a second reviewer, ultracode. Exception, by default (user, 2026-12-07): consult Codex `gpt-6.2-astra` when a delegation trigger in the Wargrid `codex-handoff.md` (private) applies, once per decision, under its briefing, result and quota rules; the gate's reviewers stay as the project files set them.
