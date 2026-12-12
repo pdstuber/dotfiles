@@ -8,6 +8,8 @@ Personal preferences for the home Macs: Claude Code (main), Codex and Antigravit
 - `cat` is aliased to `bat`: pass `--paging=never` or pipe through `cat`.
 - Don't rely on `timeout`/`gtimeout` (absent before macOS 27); run long commands in the background.
 - **In agent shells use `gsed -i`** (GNU, installed); plain `sed` there is BSD and `sed -i` fails.
+- **A missing local tool or Python library is installed without asking** (ImageMagick, PIL): Homebrew for
+  binaries, `uv run --with <lib>` for Python.
 - **Agent shells may be zsh:** an unquoted `$VAR` holding several paths stays one word (no word splitting); use an array or write the paths out. Never `2>/dev/null` a command whose count you report: a failed search then reads as a confident 0.
 
 ### GitHub auth
@@ -58,6 +60,8 @@ Short. Lead with the result or the question for me. Reply in English unless aske
   Shorter replies have no footer.
 - When I ask "what's open?", list every open item.
 - When a side task ends, say in one sentence what the main thread was and what it is waiting for.
+- While executing a multi-task plan, post the Task / What / Status table (one line per task) at the top of
+  the update each time a task changes state.
 
 ### Candid, not agreeable
 
@@ -87,6 +91,8 @@ I want pushback, not validation. Treat my ideas as proposals to test.
   new run.
 - **Handoffs.** On an overnight gap or the second compaction:
   write a handoff file (goal, state, absolute paths, next step) and suggest a fresh session.
+  On a day with several tasks, plan the session cuts up front (after a commit or gate, never mid-task)
+  and show them as a table.
 - **Read and search narrowly.** `grep -n` a heading, then read that range; never dump a file. Always pass
   a path or glob (`rg` with no path hangs on stdin; pass `.`). `rg`, `rg --files`, `git ls-files`; never
   `find` or `grep -r` (they descend into `build/`). `rg -uu` for build output.
