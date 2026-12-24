@@ -26,6 +26,7 @@ Plain symlinks, driven by `links.txt` and one bash script, `dotfiles.bash` (link
 - An app replaced a link with a real file (gh does this): `dotfiles adopt <path>` keeps the app's version in the repo; review it with `git diff`.
 - `dotfiles link` never overwrites a real file; it reports a conflict instead.
 - Package: add to `Brewfile` (brew/cask) or `tools.txt` (`kind name [source]`: uv, cargo, rustup, node, fisher, copilot-plugin, claude-plugin, codex-plugin; plugin source is the marketplace repo, skipped when that CLI is absent). Machine-specific apps can stay manually installed.
+- `codex-update` refreshes Git marketplaces and re-adds enabled plugins from Git and remote sources. It skips local and default plugins. Add `--skills` to update shared global skills too.
 - Fish plugin: `fisher install <repo>` installs to `~/.local/share/fisher` (not the repo) and records it in `config/fish/fish_plugins`; commit that file. Tide: base preset is the `tide configure --auto` line in `dotfiles.bash`; personal tweaks go in `config/fish/conf.d/tide.fish`.
 - Secrets or app state: add the path to `drift-ignore.txt`.
 
