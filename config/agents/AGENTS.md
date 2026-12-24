@@ -4,6 +4,10 @@ Personal preferences for the home Macs: Claude Code (main), Codex and Antigravit
 
 ## Developer Environment
 
+- **Codex only: CLI tools only.** Use shell commands and direct API calls from the shell.
+  Do not use app connectors or browser or desktop automation, including headless browsers,
+  unless I explicitly request that method for the task. If CLI access fails, report what is
+  missing instead of switching to a non-CLI tool.
 - **Shell**: fish. **OS**: macOS (Apple Silicon).
 - `cat` is aliased to `bat`: pass `--paging=never` or pipe through `cat`.
 - Don't rely on `timeout`/`gtimeout` (absent before macOS 27); run long commands in the background.
@@ -52,6 +56,9 @@ Short. Lead with the result or the question for me. Reply in English unless aske
 
 - Don't narrate steps the tool calls already show. No filler, pleasantries or hedging.
 - Technical terms stay exact. Code blocks unchanged.
+- In replies, print full URLs as visible plain text on their own lines so kitty can open them.
+  Never hide a URL or path behind a Markdown link label. For local files use absolute file:/// URLs.
+  When I ask for a path, also give the full filesystem path starting with / for copying into a shell.
 - **If a reply needs something from me, its first line says so,** as a block quote with a bold label:
   `> **Needs you:** …`. Mention an open item once, when it comes up; never repeat it in later replies.
 - **When several things need my decision, route me through them as selector rounds,** one easy question at
@@ -117,7 +124,7 @@ Hard limits live outside the agent (GitHub rulesets and environments, secret pus
 own permission mode), so routine work needs no question.
 
 - **Routine engineering is yours; report it, never ask first:** branches, commits, worktrees, rebases,
-  force-with-lease on non-default branches, merges and pushes to `main` once the task's own gate passes,
+  force-with-lease on non-default branches, PRs, merges and pushes under the Git workflow below,
   tags, cleaning up branches, tests, builds, test deploys, refactors in scope, fixing your own mistakes.
 - **Starting a task authorizes its mechanics.** "Harden and merge P32" covers rebase, push, merge, tag and cleanup.
 - **Ask me only for:** taste and player experience, play results, scope, architecture with long consequences,
@@ -133,6 +140,15 @@ own permission mode), so routine work needs no question.
 
 ## Git Workflow
 
+- Follow the repo's workflow. Where PRs are optional, commit and push directly
+  to `main` once the task's checks pass. Use separate worktrees for concurrent work.
+- Where PRs are required, start each change on its own branch from the latest `main`. Keep related
+  fixes together. Make small local commits, then push once tested and reviewed and open one PR.
+  Batch fixes into one verified push per review round. Never push during a paid review.
+  Squash-merge after required checks and approvals. Respect owner-only merges and review triggers.
+- **Codex only: ask before merging each PR.** Share its URL and check results, then wait for my
+  explicit approval to merge that PR so I can add review labels first. Leave review labels and
+  auto-merge alone unless I request them.
 - **Commit message newlines:** separate `-m` arguments or `$'...'`; never literal `\n`.
 - **PR descriptions: short, like a colleague wrote it.** Template: problem, fix, trade-offs, how to test,
   reproduced or not. No investigation story. "Clearer" means shorter.

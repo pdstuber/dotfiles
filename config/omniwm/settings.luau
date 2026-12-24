@@ -113,6 +113,15 @@ local settings: OmniWMSettings = {
             id = "60EF843D-DABE-4CB0-95F1-D89B0D200356",
         },
         {
+            appNameSubstring = "godot",
+            assignToWorkspace = "9",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "",
+            id = "4D97F235-02AD-4F7B-BE67-FBB53080BFCE",
+            layout = "float",
+            titleRegex = [[^Cinderkey Combat Lab( \(DEBUG\))?$]]
+        },
+        {
             bundleId = "org.godotengine.godot",
             id = "BD0B385A-5DB5-48AF-BF6F-50DE1B12D56C",
             layout = "float",
